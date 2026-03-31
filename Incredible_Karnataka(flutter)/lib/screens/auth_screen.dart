@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:provider/provider.dart';
+import '../providers/auth_provider.dart';
 import 'main_shell.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -30,6 +32,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
   @override
   void initState() {
     super.initState();
+    _loadLastEmail();
     _modeCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 350),
@@ -51,6 +54,14 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     super.dispose();
   }
 
+  void _loadLastEmail() async {
+    final auth = context.read<AuthProvider>();
+    final email = await auth.getLastEmail();
+    if (email != null && mounted) {
+      setState(() => _emailCtrl.text = email);
+    }
+  }
+
   void _toggleMode() async {
     await _modeCtrl.reverse();
     setState(() {
@@ -67,20 +78,35 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     final pass = _passwordCtrl.text;
     final name = _nameCtrl.text.trim();
 
+    // Strong password regex: min 6 chars, at least one number
+    final passwordRegex = RegExp(r'^(?=.*[0-9]).{6,}$');
+
     setState(() {
       _emailError = email.contains('@') ? null : 'Valid email required';
-      _passwordError = pass.length >= 6 ? null : 'Min 6 characters';
+      _passwordError = passwordRegex.hasMatch(pass) 
+          ? null 
+          : 'Min 6 chars & 1 number required';
       _nameError = _isLogin || name.isNotEmpty ? null : 'Name required';
     });
 
     return _emailError == null && _passwordError == null && _nameError == null;
   }
 
-  void _submit() {
+  void _submit() async {
     if (!_validate()) return;
     setState(() => _isLoading = true);
-    Future.delayed(const Duration(milliseconds: 1200), () {
-      if (mounted) {
+    
+    final auth = context.read<AuthProvider>();
+    Map<String, dynamic> result;
+    
+    if (_isLogin) {
+      result = await auth.login(_emailCtrl.text.trim(), _passwordCtrl.text);
+    } else {
+      result = await auth.register(_nameCtrl.text.trim(), _emailCtrl.text.trim(), _passwordCtrl.text);
+    }
+
+    if (mounted) {
+      if (result['success']) {
         Navigator.of(context).pushReplacement(
           PageRouteBuilder(
             pageBuilder: (context, animation, secondaryAnimation) => const MainShell(),
@@ -89,8 +115,58 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             transitionDuration: const Duration(milliseconds: 600),
           ),
         );
+      } else {
+        setState(() => _isLoading = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(result['message']),
+            backgroundColor: Colors.redAccent,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
       }
-    });
+    }
+  }
+
+  void _showForgotPasswordDialog() {
+    final emailCtrl = TextEditingController(text: _emailCtrl.text);
+    final passCtrl = TextEditingController();
+    
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF1A0A2E),
+        title: Text('Reset Password', style: GoogleFonts.outfit(color: Colors.white)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildField(controller: emailCtrl, label: 'Email', icon: LucideIcons.mail),
+            const SizedBox(height: 16),
+            _buildField(controller: passCtrl, label: 'New Password', icon: LucideIcons.lock, obscure: true),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text('Cancel', style: GoogleFonts.outfit(color: const Color(0xFFB89EC4))),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF58220)),
+            onPressed: () async {
+              final auth = context.read<AuthProvider>();
+              final res = await auth.updatePassword(emailCtrl.text.trim(), passCtrl.text);
+              if (mounted) {
+                Navigator.pop(ctx);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(res['message'])),
+                );
+              }
+            },
+            child: Text('Update', style: GoogleFonts.outfit(color: const Color(0xFF3A0353))),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -128,7 +204,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFF58220).withValues(alpha: 0.4),
+                              color: const Color(0xFFF58220).withOpacity(0.4),
                               blurRadius: 32,
                               offset: const Offset(0, 8),
                             ),
@@ -174,14 +250,14 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                     child: Container(
                       padding: const EdgeInsets.all(28),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF804A8A).withValues(alpha: 0.12),
+                        color: const Color(0xFF804A8A).withOpacity(0.12),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: const Color(0xFF804A8A).withValues(alpha: 0.25),
+                          color: const Color(0xFF804A8A).withOpacity(0.25),
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.3),
+                            color: Colors.black.withOpacity(0.3),
                             blurRadius: 24,
                             offset: const Offset(0, 8),
                           ),
@@ -232,6 +308,23 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                               onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                             ),
                           ),
+                          if (_isLogin) ...[
+                             const SizedBox(height: 8),
+                             Align(
+                               alignment: Alignment.centerRight,
+                               child: GestureDetector(
+                                 onTap: _showForgotPasswordDialog,
+                                 child: Text(
+                                   'Forgot Password?',
+                                   style: GoogleFonts.outfit(
+                                     fontSize: 13,
+                                     color: const Color(0xFFF58220).withOpacity(0.8),
+                                     fontWeight: FontWeight.w600,
+                                   ),
+                                 ),
+                               ),
+                             ),
+                          ],
                           const SizedBox(height: 28),
 
                           // Submit button
@@ -248,7 +341,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                                   borderRadius: BorderRadius.circular(14),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFFF58220).withValues(alpha: 0.45),
+                                      color: const Color(0xFFF58220).withOpacity(0.45),
                                       blurRadius: 20,
                                       offset: const Offset(0, 8),
                                     ),
@@ -337,12 +430,12 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       children: [
         Container(
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.06),
+            color: Colors.white.withOpacity(0.06),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: error != null
-                  ? Colors.redAccent.withValues(alpha: 0.6)
-                  : const Color(0xFF804A8A).withValues(alpha: 0.3),
+                  ? Colors.redAccent.withOpacity(0.6)
+                  : const Color(0xFF804A8A).withOpacity(0.3),
             ),
           ),
           child: TextField(

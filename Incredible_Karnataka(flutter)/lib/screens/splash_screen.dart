@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'onboarding_screen.dart';
+import 'package:provider/provider.dart';
+import '../providers/auth_provider.dart';
+import 'auth_screen.dart';
+import 'main_shell.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -45,9 +49,18 @@ class _SplashScreenState extends State<SplashScreen>
 
     Future.delayed(const Duration(milliseconds: 2900), () {
       if (mounted) {
+        final auth = context.read<AuthProvider>();
+        
+        Widget nextScreen;
+        if (auth.isAuth) {
+           nextScreen = const MainShell();
+        } else {
+           nextScreen = const OnboardingScreen();
+        }
+
         Navigator.of(context).pushReplacement(
           PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) => const OnboardingScreen(),
+            pageBuilder: (context, animation, secondaryAnimation) => nextScreen,
             transitionsBuilder: (context, animation, secondaryAnimation, child) =>
                 FadeTransition(opacity: animation, child: child),
             transitionDuration: const Duration(milliseconds: 600),
@@ -90,7 +103,7 @@ class _SplashScreenState extends State<SplashScreen>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [const Color(0xFF6D28D9).withValues(alpha: 0.18), Colors.transparent],
+                    colors: [const Color(0xFF6D28D9).withOpacity(0.18), Colors.transparent],
                   ),
                 ),
               ),
@@ -104,7 +117,7 @@ class _SplashScreenState extends State<SplashScreen>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [const Color(0xFFF58220).withValues(alpha: 0.10), Colors.transparent],
+                    colors: [const Color(0xFFF58220).withOpacity(0.10), Colors.transparent],
                   ),
                 ),
               ),
@@ -133,7 +146,7 @@ class _SplashScreenState extends State<SplashScreen>
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFFF58220).withValues(alpha: 0.45),
+                                  color: const Color(0xFFF58220).withOpacity(0.45),
                                   blurRadius: 40,
                                   offset: const Offset(0, 12),
                                 ),
@@ -263,7 +276,7 @@ class _PulseDotState extends State<_PulseDot> with SingleTickerProviderStateMixi
           decoration: BoxDecoration(
             color: widget.color,
             shape: BoxShape.circle,
-            boxShadow: [BoxShadow(color: widget.color.withValues(alpha: 0.6), blurRadius: 8)],
+            boxShadow: [BoxShadow(color: widget.color.withOpacity(0.6), blurRadius: 8)],
           ),
         ),
       ),

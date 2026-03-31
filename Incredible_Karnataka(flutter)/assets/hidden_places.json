@@ -4,6 +4,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 4,
                 "name": "Narasimha Jharni Cave Temple",
                 "district": "Bidar",
                 "category": "Religious",
@@ -19,7 +20,8 @@
                     "Bidar Fort",
                     "Gurudwara Nanak Jhira Sahib."
                 ],
-                "image_url": "/images/places/narasimha_jharni.jpg",
+                "image_url": "https://loremflickr.com/600/400/cave,temple,india",
+                "video_url": "https://assets.mixkit.co/videos/preview/mixkit-waterfall-in-the-forest-1238-large.mp4",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=17.9008,77.5483"
             },
             "geometry": {
@@ -33,6 +35,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 5,
                 "name": "Basavakalyan Fort",
                 "district": "Bidar",
                 "category": "Heritage",
@@ -48,7 +51,8 @@
                     "Basaveshwara Statue",
                     "Basavakalyan Temple."
                 ],
-                "image_url": "/images/places/basavakalyan_fort.jpg",
+                "image_url": "https://loremflickr.com/600/400/fort,india,ruins",
+                "video_url": "https://assets.mixkit.co/videos/preview/mixkit-curvy-road-in-the-mountains-filled-with-fog-34503-large.mp4",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=17.8747,76.9490"
             },
             "geometry": {
@@ -62,6 +66,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 6,
                 "name": "Papnash Temple",
                 "district": "Bidar",
                 "category": "Religious",
@@ -77,7 +82,8 @@
                     "Basavakalyan Fort",
                     "108ft Basavanna Statue."
                 ],
-                "image_url": "/images/places/papnash_temple.jpg",
+                "image_url": "https://loremflickr.com/600/400/temple,ancient,india",
+                "video_url": "https://assets.mixkit.co/videos/preview/mixkit-white-sand-beach-and-palm-trees-1564-large.mp4",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=17.8853,77.5145"
             },
             "geometry": {
@@ -91,6 +97,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 7,
                 "name": "Buddha Vihar",
                 "district": "Kalaburagi",
                 "category": "Heritage",
@@ -106,7 +113,7 @@
                     "Gulbarga Fort",
                     "Sharana Basaveshwara Temple."
                 ],
-                "image_url": "/images/places/buddha_vihar.jpg",
+                "image_url": "https://loremflickr.com/600/400/buddha,monument,india",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=17.3277,76.8343"
             },
             "geometry": {
@@ -120,6 +127,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 8,
                 "name": "Chandralamba Temple",
                 "district": "Kalaburagi",
                 "category": "Religious",
@@ -135,7 +143,7 @@
                     "Nagavi Ghatikasthana",
                     "Gulbarga Fort."
                 ],
-                "image_url": "/images/places/chandralamba_temple_sannati.jpg",
+                "image_url": "https://loremflickr.com/600/400/temple,hindu,architecture",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=16.8755,76.7772"
             },
             "geometry": {
@@ -149,6 +157,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 9,
                 "name": "Sharan Basaveshwara Temple",
                 "district": "Kalaburagi",
                 "category": "Religious",
@@ -164,7 +173,7 @@
                     "Gulbarga Fort",
                     "Khwaja Bande Nawaz Dargah."
                 ],
-                "image_url": "/images/places/sharan_basaveshwara_temple.jpg",
+                "image_url": "https://loremflickr.com/600/400/temple,devotees,india",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=17.3347,76.8346"
             },
             "geometry": {
@@ -178,6 +187,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 10,
                 "name": "Jaladurga Fort",
                 "district": "Raichur",
                 "category": "Heritage",
@@ -191,10 +201,10 @@
                 "tourism_type": "Adventure / Heritage / Offbeat",
                 "nearby_attractions": [
                     "Raichur Fort",
-                    "Mudagal Fort."
+                    "Gabbur Temples."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Raichur_Fort_1.jpg",
-                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=16.2070,77.3425"
+                "image_url": "https://loremflickr.com/600/400/fort,river,island",
+                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=16.3533,76.5160"
             },
             "geometry": {
                 "type": "Point",
@@ -207,6 +217,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 11,
                 "name": "Ek Minar Ki Masjid",
                 "district": "Raichur",
                 "category": "Heritage",
@@ -222,7 +233,7 @@
                     "Raichur Fort",
                     "Jami Masjid."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Ek_Minar_Masjid%2C_Raichur.jpg",
+                "image_url": "https://loremflickr.com/600/400/mosque,minaret,india",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=16.2120,77.3560"
             },
             "geometry": {
@@ -236,6 +247,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 12,
                 "name": "Manvi Island",
                 "district": "Raichur",
                 "category": "Nature",
@@ -248,11 +260,11 @@
                 ],
                 "tourism_type": "Spiritual / Eco / Exploration",
                 "nearby_attractions": [
-                    "Jaladurga Fort",
-                    "Kurugadde Island."
+                    "Raichur Fort",
+                    "Kallur Archeological Site."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Raichur_Fort_3.jpg",
-                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=16.1992,77.3358"
+                "image_url": "https://loremflickr.com/600/400/river,island,nature",
+                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=16.0354,77.0864"
             },
             "geometry": {
                 "type": "Point",
@@ -265,6 +277,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 13,
                 "name": "Yana Rocks",
                 "district": "Uttara Kannada",
                 "category": "Nature",
@@ -280,7 +293,7 @@
                     "Vibhuti Falls",
                     "Mirjan Fort."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Yana_Rocks.jpg",
+                "image_url": "https://loremflickr.com/600/400/rock,formations,forest",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=14.5896,74.5740"
             },
             "geometry": {
@@ -294,6 +307,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 14,
                 "name": "Magod Falls",
                 "district": "Uttara Kannada",
                 "category": "Nature",
@@ -309,7 +323,7 @@
                     "Jenukallu Gudda",
                     "Sathodi Falls."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Kuli_magod_falls.jpg",
+                "image_url": "https://loremflickr.com/600/400/waterfall,forest,india",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=14.7457,74.4293"
             },
             "geometry": {
@@ -323,6 +337,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 15,
                 "name": "Mirjan Fort",
                 "district": "Uttara Kannada",
                 "category": "Heritage",
@@ -338,7 +353,7 @@
                     "Gokarna Beaches",
                     "Yana Rocks."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Mirjan_fort%2817%29.jpg",
+                "image_url": "https://loremflickr.com/600/400/fort,moss,ruins",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=14.4870,74.4221"
             },
             "geometry": {
@@ -352,6 +367,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 16,
                 "name": "Ottinene Beach",
                 "district": "Udupi",
                 "category": "Nature",
@@ -365,10 +381,10 @@
                 "tourism_type": "Coastal / Eco / Photography",
                 "nearby_attractions": [
                     "Maravanthe Beach",
-                    "Murudeshwar Temple."
+                    "Someshwara Wildlife Sanctuary."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Karighatta_1.jpg",
-                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.9743,74.6457"
+                "image_url": "https://loremflickr.com/600/400/beach,cliff,india",
+                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.8824,74.5684"
             },
             "geometry": {
                 "type": "Point",
@@ -381,6 +397,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 17,
                 "name": "Kodi Bengre",
                 "district": "Udupi",
                 "category": "Nature",
@@ -394,10 +411,10 @@
                 "tourism_type": "Coastal / Adventure / Eco",
                 "nearby_attractions": [
                     "Malpe Beach",
-                    "St. Mary's Island."
+                    "St Mary's Island."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/St._Mary%27s_Islands%2C_Malpe_beach%2C_Karnataka_03.jpg",
-                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.3702,74.7004"
+                "image_url": "https://loremflickr.com/600/400/estuary,river,sea",
+                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.3835,74.6932"
             },
             "geometry": {
                 "type": "Point",
@@ -410,6 +427,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 18,
                 "name": "St Mary's Island",
                 "district": "Udupi",
                 "category": "Nature",
@@ -425,7 +443,7 @@
                     "Malpe Beach",
                     "Udupi Krishna Temple."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/St_Mary%27s_Island.jpg",
+                "image_url": "https://loremflickr.com/600/400/island,rocks,beach",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.3797,74.6790"
             },
             "geometry": {
@@ -439,6 +457,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 19,
                 "name": "Gudavi Bird Sanctuary",
                 "district": "Shivamogga",
                 "category": "Nature",
@@ -454,7 +473,7 @@
                     "Jog Falls",
                     "Sagar Heritage Route."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Gudavi_bird_sanctuary1_JEG9230.jpg",
+                "image_url": "https://loremflickr.com/600/400/bird,sanctuary,lake",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=14.2065,75.0664"
             },
             "geometry": {
@@ -468,6 +487,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 20,
                 "name": "Kunchikal Falls",
                 "district": "Shivamogga",
                 "category": "Nature",
@@ -483,7 +503,7 @@
                     "Agumbe Sunset Point",
                     "Mani Dam."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Kunchikal_falls.png",
+                "image_url": "https://loremflickr.com/600/400/waterfall,mountains",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.4356,75.0774"
             },
             "geometry": {
@@ -497,6 +517,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 21,
                 "name": "Agumbe Sunset Point",
                 "district": "Shivamogga",
                 "category": "Nature",
@@ -512,7 +533,7 @@
                     "Malgudi Days House",
                     "Kundadri Hill."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/View_from_sunset_point%2C_Agumbe_%2816017939927%29.jpg",
+                "image_url": "https://loremflickr.com/600/400/sunset,ghats,india",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.5077,75.0903"
             },
             "geometry": {
@@ -526,6 +547,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 22,
                 "name": "Ballalarayana Durga",
                 "district": "Chikkamagaluru",
                 "category": "Adventure",
@@ -538,11 +560,11 @@
                 ],
                 "tourism_type": "Adventure / Heritage / Eco",
                 "nearby_attractions": [
-                    "Rani Jhari Viewpoint",
-                    "Kalasa Temple."
+                    "Kudremukh National Park",
+                    "Dharmasthala."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/View_from_sunset_point%2C_Agumbe_%2816017939927%29.jpg",
-                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.2671,75.7280"
+                "image_url": "https://loremflickr.com/600/400/trekking,fort,hills",
+                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.1292,75.4053"
             },
             "geometry": {
                 "type": "Point",
@@ -555,6 +577,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 23,
                 "name": "Mullayanagiri Peak",
                 "district": "Chikkamagaluru",
                 "category": "Nature",
@@ -570,8 +593,8 @@
                     "Baba Budangiri",
                     "Jhari Falls."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Agumbe_View_point.jpg",
-                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.3833,75.7219"
+                "image_url": "https://loremflickr.com/600/400/mountain,peak,clouds",
+                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.3913,75.7214"
             },
             "geometry": {
                 "type": "Point",
@@ -584,6 +607,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 24,
                 "name": "Jhari Falls",
                 "district": "Chikkamagaluru",
                 "category": "Nature",
@@ -599,8 +623,8 @@
                     "Mullayanagiri",
                     "Baba Budangiri."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Karighatta.jpg",
-                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.3717,75.6935"
+                "image_url": "https://loremflickr.com/600/400/waterfall,forest,hidden",
+                "google_maps_link": "https://www.google.com/maps/search/?api=1&query=13.4357,75.7656"
             },
             "geometry": {
                 "type": "Point",
@@ -613,6 +637,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 25,
                 "name": "Sanapur Lake",
                 "district": "Koppal",
                 "category": "Nature",
@@ -628,7 +653,7 @@
                     "Virupaksha Temple",
                     "Hippie Island."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Sanapur_Lake.jpg",
+                "image_url": "https://loremflickr.com/600/400/lake,rocks,hampi",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=15.3423,76.4643"
             },
             "geometry": {
@@ -642,6 +667,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 26,
                 "name": "Anegundi Heritage Village",
                 "district": "Koppal",
                 "category": "Heritage",
@@ -657,7 +683,7 @@
                     "Anjanadri Hill",
                     "Pampa Sarovar."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Main_Entrance_of_Anegundi_Fort_%2801%29.jpg",
+                "image_url": "https://loremflickr.com/600/400/village,heritage,india",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=15.3494,76.4773"
             },
             "geometry": {
@@ -671,6 +697,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 27,
                 "name": "Anjanadri Hill",
                 "district": "Koppal",
                 "category": "Adventure",
@@ -686,7 +713,7 @@
                     "Anegundi Village",
                     "Pampa Sarovar."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Anjanadri_Hill_Temple.jpg",
+                "image_url": "https://loremflickr.com/600/400/hill,temple,sunrise",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=15.3532,76.4809"
             },
             "geometry": {
@@ -700,6 +727,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 28,
                 "name": "Karighatta Hill",
                 "district": "Mandya",
                 "category": "Nature",
@@ -715,7 +743,7 @@
                     "Ranganathittu Bird Sanctuary",
                     "Tipu Sultan's Palace."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Karighatta.jpg",
+                "image_url": "https://loremflickr.com/600/400/hill,temple,steps",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=12.4257,76.6803"
             },
             "geometry": {
@@ -729,6 +757,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 29,
                 "name": "Shimsha Falls",
                 "district": "Mandya",
                 "category": "Nature",
@@ -744,7 +773,7 @@
                     "Talakadu Temples",
                     "Cauvery Wildlife Sanctuary"
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Barachukki_Falls%2C_Shivanasamudra.jpg",
+                "image_url": "https://loremflickr.com/600/400/waterfall,wide,river",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=12.3384,77.0231"
             },
             "geometry": {
@@ -758,6 +787,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 30,
                 "name": "KRS Dam",
                 "district": "Mandya",
                 "category": "Nature",
@@ -773,7 +803,7 @@
                     "Srirangapatna",
                     "Mysore Palace."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/KRS_dam.JPG",
+                "image_url": "https://loremflickr.com/600/400/dam,garden,lights",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=12.4218,76.5732"
             },
             "geometry": {
@@ -787,6 +817,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 31,
                 "name": "Lakkundi Heritage Site",
                 "district": "Gadag",
                 "category": "Heritage",
@@ -802,7 +833,7 @@
                     "Trikuteshwara Temple",
                     "Gadag City."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Lakkundi_Temples.jpg",
+                "image_url": "https://loremflickr.com/600/400/temple,stepwell,ancient",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=15.4571,75.7548"
             },
             "geometry": {
@@ -816,6 +847,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 32,
                 "name": "Trikuteshwara Temple",
                 "district": "Gadag",
                 "category": "Religious",
@@ -831,7 +863,7 @@
                     "Lakkundi Heritage Site",
                     "Dambal Dodda Basappa Temple."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Trikuteshwara_temple_complex_at_Gadag.JPG",
+                "image_url": "https://loremflickr.com/600/400/temple,stone,carving",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=15.4297,75.6301"
             },
             "geometry": {
@@ -845,6 +877,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 33,
                 "name": "Dambal Buddhist Site",
                 "district": "Gadag",
                 "category": "Heritage",
@@ -860,7 +893,7 @@
                     "Lakkundi Heritage Site",
                     "Trikuteshwara Temple."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/12th_century_Dodda_Basappa_temple%2C_Dambal%2C_Karnataka_India_-_127.jpg",
+                "image_url": "https://loremflickr.com/600/400/buddhist,ruins,india",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=15.3444,75.5732"
             },
             "geometry": {
@@ -874,6 +907,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 34,
                 "name": "Jogimatti Hills",
                 "district": "Chitradurga",
                 "category": "Nature",
@@ -889,7 +923,7 @@
                     "Chitradurga Fort",
                     "Chandravalli Caves."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Lake_outside_Chandravalli_caves_%289131479363%29.jpg",
+                "image_url": "https://loremflickr.com/600/400/hills,forest,green",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=14.2273,76.4051"
             },
             "geometry": {
@@ -903,6 +937,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 35,
                 "name": "Chandravalli Caves",
                 "district": "Chitradurga",
                 "category": "Heritage",
@@ -918,7 +953,7 @@
                     "Chitradurga Fort",
                     "Jogimatti Hills."
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Lake_outside_Chandravalli_caves_%289131479363%29.jpg",
+                "image_url": "https://loremflickr.com/600/400/caves,rock,ancient",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=14.2056,76.3925"
             },
             "geometry": {
@@ -932,6 +967,7 @@
         {
             "type": "Feature",
             "properties": {
+                "id": 36,
                 "name": "Vani Vilasa Dam",
                 "district": "Chitradurga",
                 "category": "Nature",
@@ -947,7 +983,7 @@
                     "Jogimatti Hills",
                     "Chitradurga Fort"
                 ],
-                "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/KRS_dam.JPG",
+                "image_url": "https://loremflickr.com/600/400/dam,reservoir,scenic",
                 "google_maps_link": "https://www.google.com/maps/search/?api=1&query=14.3197,76.3082"
             },
             "geometry": {

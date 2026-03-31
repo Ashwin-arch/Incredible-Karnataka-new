@@ -40,6 +40,20 @@ app.*.symbols
 app.*.map.json
 
 # Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
 /android/app/release
+/build/
+
+# Backend & Environment
+node_modules/
+.env
+*.env
+backend/node_modules/
+backend/.env
+video_backend/__pycache__/
+video_backend/uploads/
+video_backend/venv/
+video_backend/.venv/
+venv/
+.venv/
+serviceAccountKey.json
+backend/config/serviceAccountKey.json

@@ -39,10 +39,19 @@ dependencies:
   flutter_map: ^6.1.0
   latlong2: ^0.9.0
   lucide_icons: ^0.257.0
+  geolocator: ^14.0.2
+  geocoding: ^4.0.0
+  confetti: ^0.8.0
+  url_launcher: ^6.2.2
+  animations: ^2.1.1
+  http: ^1.6.0
   # No extra package needed for basic GeoJSON if we manually parse, 
   # but for better integration we use a simple approach with PolylineLayer.
   # flutter_svg: ^2.0.10+1
-  # shared_preferences: ^2.2.3
+  shared_preferences: ^2.5.2
+  image_picker: ^1.0.7
+  video_player: ^2.11.1
+  file_picker: ^10.3.10
 
 dev_dependencies:
   flutter_test:
@@ -100,3 +109,4 @@ flutter:
     - assets/karnataka_boundary.json
     - assets/hidden_places.json
     - assets/images/places/
+    - assets/images/slider/

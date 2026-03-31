@@ -19,10 +19,16 @@ class SavedScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        title: const Text('Saved Places'),
+        title: Text(
+          'Saved Places',
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
       body: savedPlaces.isEmpty
-          ? _buildEmptyState(tp)
+          ? _buildEmptyState(context, tp)
           : ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
               itemCount: savedPlaces.length,
@@ -30,35 +36,39 @@ class SavedScreen extends StatelessWidget {
                 final place = savedPlaces[index];
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16),
-                  child: _buildPlaceCard(place, pp),
+                  child: _buildPlaceCard(context, place, pp),
                 );
               },
             ),
     );
   }
 
-  Widget _buildEmptyState(TranslationProvider tp) {
+  Widget _buildEmptyState(BuildContext context, TranslationProvider tp) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(LucideIcons.bookmark, size: 64, color: AppColors.muted),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'Nothing saved yet',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.text),
+            style: TextStyle(
+              fontSize: 18, 
+              fontWeight: FontWeight.bold, 
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             'Bookmark places you love to find them here',
-            style: TextStyle(color: AppColors.muted, fontSize: 14),
+            style: TextStyle(color: Theme.of(context).hintColor, fontSize: 14),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildPlaceCard(Place place, PlaceProvider pp) {
+  Widget _buildPlaceCard(BuildContext context, Place place, PlaceProvider pp) {
     return GlassCard(
       padding: const EdgeInsets.all(12),
       borderRadius: 20,
@@ -74,16 +84,16 @@ class SavedScreen extends StatelessWidget {
                   children: [
                     Text(
                       place.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.text,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       place.location,
-                      style: TextStyle(color: AppColors.muted, fontSize: 13),
+                      style: TextStyle(color: Theme.of(context).hintColor, fontSize: 13),
                     ),
                   ],
                 ),
@@ -99,7 +109,7 @@ class SavedScreen extends StatelessWidget {
             place.description,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: AppColors.muted, fontSize: 13, height: 1.4),
+            style: TextStyle(color: Theme.of(context).hintColor, fontSize: 13, height: 1.4),
           ),
         ],
       ),

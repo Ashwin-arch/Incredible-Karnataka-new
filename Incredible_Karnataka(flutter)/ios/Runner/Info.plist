@@ -45,5 +45,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Incredible Karnataka needs your location to show nearby gems and provide accurate directions.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Incredible Karnataka needs your location to show nearby gems and provide accurate directions even in the background.</string>
 </dict>
 </plist>

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'auth_screen.dart';
+import '../core/theme.dart';
+import '../widgets/glass_card.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -22,23 +24,26 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     _OnboardingSlide(
       icon: LucideIcons.gem,
       title: 'Hidden Gems',
-      subtitle:
-          'Discover generational businesses and artisan crafts that have been passed down for centuries.',
-      color: Color(0xFF804A8A),
+      subtitle: 'Uncover the sacred artisanal crafts and forgotten architectural wonders of our land.',
+      color: AppColors.tertiary,
     ),
     _OnboardingSlide(
       icon: LucideIcons.map,
       title: 'Hyperlocal Map',
-      subtitle:
-          'See real-time, location-aware recommendations on an interactive map. Every pin tells a unique story.',
-      color: Color(0xFF4ECDC4),
+      subtitle: 'Navigate through cinematic layers of culture, tradition, and living heritage.',
+      color: AppColors.primaryContainer,
     ),
     _OnboardingSlide(
       icon: LucideIcons.bot,
-      title: 'AI Recommendations',
-      subtitle:
-          'Our AI learns your specific tastes and builds personalized itineraries for an authentic Karnataka journey.',
-      color: Color(0xFFF58220),
+      title: 'Meet Saavitri',
+      subtitle: 'Your Karnataka AI companion. She teaches, guides, and tells stories — not just itineraries.',
+      color: AppColors.orange,
+    ),
+    _OnboardingSlide(
+      icon: LucideIcons.trophy,
+      title: 'Royal Rewards',
+      subtitle: 'Unlock exclusive experiences and collect digital honors as you traverse the state.',
+      color: AppColors.secondary,
     ),
   ];
 
@@ -147,65 +152,36 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                           opacity: _iconFade,
                           child: ScaleTransition(
                             scale: _iconScale,
-                            child: Container(
-                              width: 160,
-                              height: 160,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(48),
-                                gradient: LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                  colors: [
-                                    current.color.withValues(alpha: 0.25),
-                                    current.color.withValues(alpha: 0.08),
-                                  ],
-                                ),
-                                border: Border.all(
-                                  color: current.color.withValues(alpha: 0.35),
-                                  width: 1.5,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: current.color.withValues(alpha: 0.3),
-                                    blurRadius: 60,
-                                    spreadRadius: 5,
-                                  ),
-                                ],
-                              ),
-                              child: Icon(current.icon, size: 72, color: current.color),
+                            child: GlassCard(
+                              borderRadius: 48,
+                              hasGoldLeak: true,
+                              padding: const EdgeInsets.all(40),
+                              child: Icon(current.icon, size: 80, color: current.color),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 48),
+                        const SizedBox(height: 60),
 
                         // Title + subtitle
                         FadeTransition(
                           opacity: _textFade,
                           child: Column(
                             children: [
-                              ShaderMask(
-                                shaderCallback: (bounds) => LinearGradient(
-                                  colors: [Colors.white, current.color],
-                                ).createShader(bounds),
-                                child: Text(
-                                  current.title,
-                                  textAlign: TextAlign.center,
-                                  style: GoogleFonts.outfit(
-                                    fontSize: 32,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white,
-                                    height: 1.1,
-                                  ),
+                              Text(
+                                current.title.toUpperCase(),
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                                  fontSize: 42,
+                                  height: 0.9,
                                 ),
                               ),
-                              const SizedBox(height: 16),
+                              const SizedBox(height: 24),
                               Text(
                                 current.subtitle,
                                 textAlign: TextAlign.center,
-                                style: GoogleFonts.outfit(
-                                  fontSize: 16,
-                                  color: const Color(0xFFB89EC4),
-                                  height: 1.6,
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                  color: AppColors.text.withOpacity(0.7),
+                                  fontSize: 18,
                                 ),
                               ),
                             ],
@@ -227,71 +203,53 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 300),
                       margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: isActive ? 24 : 8,
-                      height: 8,
+                      width: isActive ? 32 : 8,
+                      height: 4,
                       decoration: BoxDecoration(
-                        color: isActive ? const Color(0xFFF58220) : const Color(0xFF804A8A),
-                        borderRadius: BorderRadius.circular(4),
+                        gradient: isActive ? AppColors.gradRajyotsava : null,
+                        color: isActive ? null : AppColors.text.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(2),
                       ),
                     ),
                   );
                 }),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 40),
 
               // CTA button
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: _next,
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 18),
-                      backgroundColor: Colors.transparent,
-                      shadowColor: Colors.transparent,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                    ).copyWith(
-                      backgroundColor: WidgetStateProperty.all(Colors.transparent),
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 60),
+                child: GestureDetector(
+                  onTap: _next,
+                  child: Container(
+                    width: double.infinity,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      gradient: AppColors.gradRajyotsava,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.orange.withOpacity(0.5),
+                          blurRadius: 32,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
                     ),
-                    child: Ink(
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFFFCD00), Color(0xFFF58220)],
-                        ),
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFFF58220).withValues(alpha: 0.45),
-                            blurRadius: 20,
-                            offset: const Offset(0, 8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          (_slide < _slides.length - 1 ? 'CONTINUE' : 'START EXPLORING').toUpperCase(),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                            letterSpacing: 2,
                           ),
-                        ],
-                      ),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 18),
-                        alignment: Alignment.center,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _slide < _slides.length - 1 ? 'Continue' : 'Get Started',
-                              style: GoogleFonts.outfit(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFF3A0353),
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Icon(
-                              _slide < _slides.length - 1 ? LucideIcons.chevronRight : LucideIcons.navigation2,
-                              color: const Color(0xFF3A0353),
-                              size: 18,
-                            ),
-                          ],
                         ),
-                      ),
+                        const SizedBox(width: 12),
+                        const Icon(LucideIcons.arrowRight, color: Colors.white, size: 18),
+                      ],
                     ),
                   ),
                 ),
