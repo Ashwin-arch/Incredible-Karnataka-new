@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ========= Class-based dark mode for Tailwind v4 ========= */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========= Semantic Theme Tokens ========= */
+:root {
+  /* Backgrounds */
+  --page: #ffffff;
+  --surface: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --card: #ffffff;
+  --card-hover: #f8fafc;
+  --overlay: rgba(255,255,255,0.88);
+  --nav-bg: rgba(255,255,255,0.92);
+  --input-bg: #f3f4f6;
+  --badge-bg: #f0f1f5;
+  --glass: rgba(0,0,0,0.04);
+
+  /* Text */
+  --heading: #111827;
+  --body-text: #374151;
+  --muted: #6b7280;
+  --subtle: #9ca3af;
+  --faint: #d1d5db;
+  --inverse: #ffffff;
+
+  /* Borders */
+  --divider: rgba(0,0,0,0.08);
+  --divider-strong: rgba(0,0,0,0.15);
+
+  /* Sidebar / Nav */
+  --sidebar-bg: #f8fafc;
+  --sidebar-border: rgba(0,0,0,0.06);
+}
+
+.dark {
+  --page: #030712;
+  --surface: rgba(255,255,255,0.02);
+  --surface-hover: rgba(255,255,255,0.05);
+  --card: rgba(255,255,255,0.02);
+  --card-hover: rgba(255,255,255,0.04);
+  --overlay: rgba(3,7,18,0.88);
+  --nav-bg: rgba(17,24,39,0.92);
+  --input-bg: rgba(255,255,255,0.05);
+  --badge-bg: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.05);
+
+  --heading: #f9fafb;
+  --body-text: #d1d5db;
+  --muted: #9ca3af;
+  --subtle: #6b7280;
+  --faint: #374151;
+  --inverse: #030712;
+
+  --divider: rgba(255,255,255,0.05);
+  --divider-strong: rgba(255,255,255,0.1);
+
+  --sidebar-bg: rgba(3,7,18,0.5);
+  --sidebar-border: rgba(255,255,255,0.05);
+}
+
+/* ========= Register as Tailwind theme colors ========= */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-overlay: var(--overlay);
+  --color-nav-bg: var(--nav-bg);
+  --color-input-bg: var(--input-bg);
+  --color-badge-bg: var(--badge-bg);
+  --color-glass: var(--glass);
+
+  --color-heading: var(--heading);
+  --color-body: var(--body-text);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-inverse: var(--inverse);
+
+  --color-divider: var(--divider);
+  --color-divider-strong: var(--divider-strong);
+
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ========= Scrollbars ========= */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--faint) transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background-color: var(--faint); border-radius: 3px; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ========= Base ========= */
+body {
+  background: var(--page);
+  color: var(--body-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+::selection {
+  background-color: rgba(139, 92, 246, 0.3);
+  color: white;
+}
